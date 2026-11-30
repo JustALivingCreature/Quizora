@@ -14,7 +14,7 @@
 
 ### 2. Free Online Website (GitHub Pages)
 Once GitHub Pages is enabled in **Settings → Pages**, your free live website runs separately at:
-`https://<YOUR_USERNAME>.github.io/<YOUR_REPO_NAME>/`
+(https://justalivingcreature.github.io/Quizora/)
 
 The online website adds **Live Wikipedia Concept Lookup** (100% free on static GitHub Pages) alongside personal accounts, all 400 shuffled MCQs, 6 interactive charts, and the expanded Resource Gallery.
 
