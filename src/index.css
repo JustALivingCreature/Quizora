@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --q-bg: #f5f7fb;
+    --q-bg-elevated: rgba(255, 255, 255, 0.86);
+    --q-bg-subtle: rgba(241, 245, 249, 0.78);
+    --q-fg: #0f172a;
+    --q-muted: #475569;
+    --q-border: rgba(15, 23, 42, 0.09);
+    --q-border-strong: rgba(15, 23, 42, 0.16);
+    --q-primary: #0d9488;
+    --q-accent: #4f46e5;
+    --q-shadow: 0 12px 34px -14px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.04);
+    --q-shadow-hover: 0 22px 44px -16px rgba(79, 70, 229, 0.2), 0 6px 14px rgba(13, 148, 136, 0.08);
+    --q-glow-1: rgba(20, 184, 166, 0.16);
+    --q-glow-2: rgba(99, 102, 241, 0.14);
+    --q-glow-3: rgba(14, 165, 233, 0.11);
+  }
+
+  .dark {
+    --q-bg: #080d1a;
+    --q-bg-elevated: rgba(17, 25, 45, 0.74);
+    --q-bg-subtle: rgba(23, 33, 58, 0.65);
+    --q-fg: #f3f6fc;
+    --q-muted: #9aa8c4;
+    --q-border: rgba(148, 163, 184, 0.15);
+    --q-border-strong: rgba(148, 163, 184, 0.28);
+    --q-primary: #14b8a6;
+    --q-accent: #6366f1;
+    --q-shadow: 0 18px 42px -18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --q-shadow-hover: 0 26px 52px -16px rgba(20, 184, 166, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --q-glow-1: rgba(20, 184, 166, 0.16);
+    --q-glow-2: rgba(99, 102, 241, 0.18);
+    --q-glow-3: rgba(56, 189, 248, 0.12);
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--q-bg);
+    color: var(--q-fg);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--q-bg);
+    color: var(--q-fg);
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Serene animated aurora glass backdrop */
+.quizora-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.quizora-aurora::before,
+.quizora-aurora::after {
+  content: "";
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(88px);
+  opacity: 0.9;
+  will-change: transform;
+}
+
+.quizora-aurora::before {
+  width: 56vw;
+  height: 56vw;
+  max-width: 760px;
+  max-height: 760px;
+  top: -18%;
+  left: -10%;
+  background: radial-gradient(circle, var(--q-glow-1) 0%, transparent 70%);
+  animation: auroraDriftA 22s ease-in-out infinite alternate;
+}
+
+.quizora-aurora::after {
+  width: 52vw;
+  height: 52vw;
+  max-width: 700px;
+  max-height: 700px;
+  bottom: -20%;
+  right: -8%;
+  background: radial-gradient(circle, var(--q-glow-2) 0%, var(--q-glow-3) 45%, transparent 72%);
+  animation: auroraDriftB 26s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6%, 8%, 0) scale(1.08);
+  }
+}
+
+@keyframes auroraDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-7%, -6%, 0) scale(1.1);
+  }
+}
+
+/* Elegant Frosted Glass Panels */
+.glass-panel {
+  background: var(--q-bg-elevated);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--q-border);
+  box-shadow: var(--q-shadow);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--q-border-strong);
+  box-shadow: var(--q-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.glass-subtle {
+  background: var(--q-bg-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--q-border);
+}
+
+/* Smooth Shimmer Skeleton */
+.quizora-shimmer {
+  position: relative;
+  overflow: hidden;
+  background: rgba(148, 163, 184, 0.14);
+}
+
+.quizora-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.16),
+    transparent
+  );
+  animation: shimmerSlide 1.5s infinite;
+}
+
+@keyframes shimmerSlide {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Subtle Gradient Text */
+.text-brand-gradient {
+  background: linear-gradient(125deg, #14b8a6 0%, #38bdf8 48%, #818cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tactile Interactive Ripple & Sheen */
+.btn-brand {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d9488 0%, #4f46e5 100%);
+  color: #ffffff;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease,
+    filter 180ms ease;
+  box-shadow: 0 10px 24px -10px rgba(79, 70, 229, 0.55);
+}
+
+.btn-brand:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 14px 30px -10px rgba(20, 184, 166, 0.55);
+}
+
+.btn-brand:active:not(:disabled) {
+  transform: translateY(0px) scale(0.985);
+}
+
+.btn-brand:disabled {
+  opacity: 0.52;
+  cursor: not-allowed;
+}
+
+/* Smooth range slider styling */
+input[type="range"].quizora-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #14b8a6, #6366f1);
+  outline: none;
+}
+
+input[type="range"].quizora-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #14b8a6;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+input[type="range"].quizora-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .quizora-aurora::before,
+  .quizora-aurora::after,
+  .quizora-shimmer::after {
+    animation: none !important;
+  }
+  .glass-panel,
+  .glass-panel-hover:hover,
+  .btn-brand {
+    transition: none !important;
+    transform: none !important;
+  }
+}

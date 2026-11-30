@@ -1,0 +1,6 @@
+{
+  "name": "Team Prompterx",
+  "description": "Personalized Learning Progress System with topic quizzes, Reality Check confidence meter, Skill Radar, rule-based Next Up suggestions, and privacy-first teacher insights.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quizora by Team PrompterX — B.Tech Learning &amp; Calibration Studio</title>
+    <meta
+      name="description"
+      content="Quizora by Team PrompterX — Interactive B.Tech 1st-Year CSE learning platform with 400 shuffled MCQs across 10 subjects, Blind Reality Check calibration, expanded study resource gallery, live Wikipedia explorer, AI study coach, and standalone offline HTML executable."
+    />
+    <meta property="og:title" content="Quizora by Team PrompterX — B.Tech Learning & Calibration Studio" />
+    <meta
+      property="og:description"
+      content="Practice 10 B.Tech CSE subjects with 5-20 shuffled questions, Reality Check confidence calibration, interactive charts, offline resource kits, live Wikipedia, and AI coaching."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("quizora_theme_v3");
+          if (saved === "light") {
+            document.documentElement.classList.remove("dark");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
